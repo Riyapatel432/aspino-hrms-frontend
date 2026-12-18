@@ -2603,7 +2603,7 @@ function EmployeesPageContent() {
       {/* Delete Confirmation Dialog */}
       <DeleteConfirmDialog
         open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        onClose={() => setDeleteTarget(null)}
         title="Delete Employee Profile"
         description={`Are you sure you want to delete "${deleteTarget?.name}"? All linked records (onboarding documents, shift rosters, and system permissions) will be permanently cleaned up.`}
         onConfirm={handleDelete}

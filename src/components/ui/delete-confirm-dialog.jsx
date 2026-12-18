@@ -23,13 +23,19 @@ import {
 export function DeleteConfirmDialog({
   open,
   onClose,
+  onOpenChange,
   onConfirm,
   title = "Confirm Delete",
   description = "This action cannot be undone.",
   loading = false,
 }) {
+  const handleClose = () => {
+    onClose?.();
+    onOpenChange?.(false);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
+    <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); }}>
       <DialogContent showCloseButton={false} className="max-w-sm">
         <DialogHeader>
           <div className="flex items-center gap-3">
@@ -49,7 +55,7 @@ export function DeleteConfirmDialog({
         <DialogFooter className="gap-2">
           <Button
             variant="outline"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={loading}
             className="rounded-xl border-slate-200 dark:border-slate-700 font-semibold"
           >
